@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="〇×クイズ">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icon-192.png">
+  <title>〇×クイズ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+
+    <!-- タイトル画面 -->
+    <section id="title-screen" class="screen" aria-labelledby="app-title">
+      <div class="card title-card">
+        <p class="eyebrow">QUIZ GAME</p>
+        <h1 id="app-title">〇×クイズ</h1>
+        <p class="description">
+          問題を読んで、正しいと思う答えを選んでください。
+        </p>
+
+        <button id="start-button" class="button button--primary" type="button">
+          スタート
+        </button>
+      </div>
+    </section>
+
+    <!-- クイズ画面 -->
+    <section
+      id="quiz-screen"
+      class="screen"
+      aria-labelledby="question-text"
+      hidden
+    >
+      <div class="card quiz-card">
+        <div class="quiz-header">
+          <p id="question-number" class="question-number">
+            第1問 / 5問
+          </p>
+          <p id="score" class="score">
+            正解数: 0
+          </p>
+        </div>
+
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="問題の進捗"
+          aria-valuemin="1"
+          aria-valuemax="5"
+          aria-valuenow="1"
+        >
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <h2 id="question-text" class="question-text" tabindex="-1">
+          問題文
+        </h2>
+
+        <div class="answer-buttons">
+          <button
+            class="answer-button"
+            type="button"
+            data-answer="true"
+            aria-label="〇、正しい"
+            aria-pressed="false"
+          >
+            〇
+          </button>
+
+          <button
+            class="answer-button"
+            type="button"
+            data-answer="false"
+            aria-label="×、間違い"
+            aria-pressed="false"
+          >
+            ×
+          </button>
+        </div>
+
+        <!-- 回答後に表示する解説 -->
+        <div id="feedback" class="feedback" aria-live="polite" hidden>
+          <p id="answer-result" class="answer-result"></p>
+
+          <p class="correct-answer-line">
+            正解：
+            <span id="correct-answer"></span>
+          </p>
+
+          <p id="explanation" class="explanation"></p>
+        </div>
+
+        <button
+          id="next-button"
+          class="button button--primary next-button"
+          type="button"
+          hidden
+        >
+          次の問題
+        </button>
+      </div>
+    </section>
+
+    <!-- 結果画面 -->
+    <section
+      id="result-screen"
+      class="screen"
+      aria-labelledby="result-heading"
+      hidden
+    >
+      <div class="card result-card">
+        <p class="eyebrow">RESULT</p>
+
+        <h2 id="result-heading" tabindex="-1">結果</h2>
+
+        <p id="result-summary" class="result-summary"></p>
+
+        <div class="result-actions">
+          <button
+            id="incorrect-button"
+            class="button button--secondary"
+            type="button"
+            aria-controls="incorrect-list-container"
+            aria-expanded="false"
+          >
+            不正解だった問題を見る
+          </button>
+
+          <!-- 不正解問題の一覧 -->
+          <div
+            id="incorrect-list-container"
+            class="incorrect-list-container"
+            hidden
+          >
+            <h3>不正解だった問題</h3>
+            <ul id="incorrect-list" class="incorrect-list"></ul>
+          </div>
+
+          <button
+            id="back-to-title-button"
+            class="button button--primary"
+            type="button"
+          >
+            最初に戻る
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
